@@ -11702,5 +11702,24 @@
       "diff_perc_including_failures": 69.372154,
       "diff_perc_excluding_failures": 99.65963
     }
+  },
+  {
+    "began": "2026-06-12T09:06:51.694709491Z",
+    "finished": "2026-06-12T10:37:43.215883442Z",
+    "fontc_rev": "0c1aafde5",
+    "pip_freeze_sha": "ae54a204a810c6effa985e5a032c94fc403a7203  -",
+    "results_file": "2026-06-12-090511.json",
+    "input_file_sha": "48ee33d06b9aaeb9b4d46f6edd24c736e005c808  /usr/local/google/home/clupo/oss/fontc_crater/targets.json",
+    "stats": {
+      "total_targets": 3158,
+      "identical": 2021,
+      "produced_diff": 174,
+      "fontc_failed": 105,
+      "fontmake_failed": 256,
+      "both_failed": 589,
+      "other_failure": 13,
+      "diff_perc_including_failures": 69.26805,
+      "diff_perc_excluding_failures": 99.65762
+    }
   }
 ]
