@@ -58,6 +58,27 @@ if [ -n "$FILTER" ]; then
     # Create a transient temp dir for results so we don't dirty the workspace results/
     # We do not delete this on exit so the user can inspect the output/HTML.
     export FONTC_CRATER_RESULTS=$(mktemp -d -t crater_results_XXXXXX)
+    # Filtered runs must not share the cache used by full runs: their run
+    # summary lands in the transient results dir above, so fontc_crater's
+    # freeze-based cache invalidation never records them, and any fontmake
+    # artifacts they cache can go stale undetected and poison later full runs.
+    # Use a dedicated cache (source checkouts stay cached; recloning them every
+    # time would be slow) but always rebuild the cached fontmake artifacts.
+    if [ -z "$CACHE_DIR" ]; then
+        CACHE_DIR="$FONTC_CRATER_DIR/cache_filtered"
+        rm -rf "$CACHE_DIR/crater_cached_results"
+        # Reuse an existing google/fonts clone rather than cloning another one
+        # into the filtered cache. NOTE: crater fetches and checks out the
+        # pinned fonts_repo_sha (detached HEAD) in whatever repo this points
+        # to, so it must be a clone you don't mind being moved around.
+        FONTS_CLONE="${CRATER_FONTS_CLONE:-$HOME/.fontc_crater_cache/google/fonts}"
+        if [ ! -e "$CACHE_DIR/google/fonts" ] && [ -e "$FONTS_CLONE/.git" ]; then
+            mkdir -p "$CACHE_DIR/google"
+            ln -s "$FONTS_CLONE" "$CACHE_DIR/google/fonts"
+        fi
+    else
+        echo "Warning: explicit --cache with --filter: cached fontmake artifacts in it can go stale undetected (this run's summary is transient and never participates in cache invalidation)."
+    fi
 else
     export FONTC_CRATER_RESULTS=$(realpath "$FONTC_CRATER_DIR/results")
 fi

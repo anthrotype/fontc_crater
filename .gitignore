@@ -1,4 +1,6 @@
 venv/
+venv_local/
+cache_filtered/
 .DS_Store
 fontc/
 GITHUB_TOKEN
